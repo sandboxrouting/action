@@ -69,7 +69,7 @@ function classify(err, provider) {
 // ../src/version.ts
 import { readFileSync } from "node:fs";
 function packageVersion() {
-  if (true) return "0.4.0";
+  if (true) return "0.4.1";
   cached ??= JSON.parse(
     readFileSync(new URL("../package.json", import.meta.url), "utf8")
   ).version;
@@ -374,6 +374,10 @@ async function connectRouter(opts = {}) {
 import { spawn } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { mkdir } from "node:fs/promises";
+
+// ../src/core/secrets/index.ts
+import { AsyncLocalStorage } from "node:async_hooks";
+var agentCall = new AsyncLocalStorage();
 
 // ../src/core/sandbox.ts
 var shellQuote = (s) => `'${s.replace(/'/g, `'\\''`)}'`;

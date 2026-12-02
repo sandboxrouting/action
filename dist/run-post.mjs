@@ -66,7 +66,7 @@ function classify(err, provider) {
 // ../src/version.ts
 import { readFileSync } from "node:fs";
 function packageVersion() {
-  if (true) return "0.4.0";
+  if (true) return "0.4.1";
   cached ??= JSON.parse(
     readFileSync(new URL("../package.json", import.meta.url), "utf8")
   ).version;
@@ -366,6 +366,10 @@ var RemoteSandbox = class {
 async function connectRouter(opts = {}) {
   return new RemoteRouter(opts);
 }
+
+// ../src/core/secrets/index.ts
+import { AsyncLocalStorage } from "node:async_hooks";
+var agentCall = new AsyncLocalStorage();
 
 // ../src/core/sandbox.ts
 var WRITE_CHUNK = 48 * 1024;
